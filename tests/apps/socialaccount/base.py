@@ -132,6 +132,7 @@ class OAuthTestsMixin:
 
     def test_authentication_error(self):
         resp = self.client.get(reverse(self.provider.id + "_callback"))
+        assert resp.status_code == HTTPStatus.UNAUTHORIZED
         self.assertTemplateUsed(
             resp,
             "socialaccount/authentication_error.%s"
